@@ -389,6 +389,16 @@ export const en = {
   'ai.showKey': 'Show key',
   'ai.hideKey': 'Hide key',
   'import.bloodPressure': 'BP readings',
+
+  // Cloud save (Claude Artifact build)
+  'cloud.title': 'Cloud backup',
+  'cloud.connecting': 'Connecting to your Claude account…',
+  'cloud.synced': 'Saved to your Claude account and this device',
+  'cloud.saving': 'Saving…',
+  'cloud.offline': 'Cannot reach the cloud right now. Changes stay on this device and sync later.',
+  'cloud.readonly': 'This view cannot save to the cloud. Data stays on this device only.',
+  'cloud.full': 'The cloud storage for this page is full. Data stays on this device only.',
+  'cloud.unavailable': 'Cloud backup is not available here. Data stays on this device only, so export a backup now and then.',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -764,4 +774,14 @@ export const th: Record<MessageKey, string> = {
   'ai.showKey': 'แสดงคีย์',
   'ai.hideKey': 'ซ่อนคีย์',
   'import.bloodPressure': 'ค่าความดัน',
+
+  // Cloud save (Claude Artifact build)
+  'cloud.title': 'สำรองข้อมูลบนคลาวด์',
+  'cloud.connecting': 'กำลังเชื่อมต่อบัญชี Claude ของคุณ…',
+  'cloud.synced': 'บันทึกไว้ในบัญชี Claude และในเครื่องนี้แล้ว',
+  'cloud.saving': 'กำลังบันทึก…',
+  'cloud.offline': 'ตอนนี้ติดต่อคลาวด์ไม่ได้ ข้อมูลยังอยู่ในเครื่องนี้และจะซิงก์ภายหลัง',
+  'cloud.readonly': 'มุมมองนี้บันทึกลงคลาวด์ไม่ได้ ข้อมูลอยู่ในเครื่องนี้เท่านั้น',
+  'cloud.full': 'พื้นที่คลาวด์ของหน้านี้เต็มแล้ว ข้อมูลอยู่ในเครื่องนี้เท่านั้น',
+  'cloud.unavailable': 'ใช้การสำรองบนคลาวด์ที่นี่ไม่ได้ ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรส่งออกไฟล์สำรองเป็นระยะ',
 };

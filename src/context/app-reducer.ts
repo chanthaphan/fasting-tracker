@@ -362,6 +362,16 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       // Restoring history is not an achievement moment: mark whatever it unlocks as already seen
       return withUnlockedMarkedSeen(next);
     }
+    case 'APPLY_REMOTE': {
+      // Data that arrived from the synced store: the same lists, so the active fast and workout follow them,
+      // and badges it unlocks are not "just earned"
+      const next: AppState = { ...state, ...action.payload };
+      return withUnlockedMarkedSeen({
+        ...next,
+        activeFastingId: next.fastingSessions.find((s) => s.endTime === null)?.id ?? null,
+        activeWorkoutId: next.workoutSessions.find((s) => s.endTime === null)?.id ?? null,
+      });
+    }
     case 'HYDRATE':
       // Badges earned before this session began were never "just unlocked" — don't celebrate them now
       return withUnlockedMarkedSeen(action.payload);

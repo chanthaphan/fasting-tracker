@@ -378,4 +378,5 @@ export type AppAction =
   | { type: 'DAILY_CHECK_IN' }
   | { type: 'MARK_ACHIEVEMENTS_SEEN'; payload: { ids: string[] } }
   | { type: 'IMPORT_DATA'; payload: ImportPayload }
+  | { type: 'APPLY_REMOTE'; payload: Partial<AppState> }
   | { type: 'HYDRATE'; payload: AppState };

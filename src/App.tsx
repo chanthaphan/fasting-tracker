@@ -8,6 +8,7 @@ import { SnapMealFab } from './components/food-log/snap-meal-fab';
 import { UpdateToast } from './components/layout/update-toast';
 import { useTheme } from './hooks/use-theme';
 import { useMedicationReminders } from './hooks/use-medication-reminders';
+import { useRemoteSync } from './hooks/use-remote-sync';
 import { useAiReady } from './hooks/use-ai';
 import { IS_ARTIFACT } from './utils/artifact';
 
@@ -42,6 +43,12 @@ function SnapMealGate() {
   const aiReady = useAiReady();
   if (IS_ARTIFACT && !aiReady) return null;
   return <SnapMealFab />;
+}
+
+/** In the Claude Artifact build, keeps the data in the viewer's private cloud store as well as on the device. */
+function SyncEffect() {
+  useRemoteSync();
+  return null;
 }
 
 function PageFallback() {
@@ -94,6 +101,7 @@ export default function App() {
       <AppProvider>
         <ThemeEffect />
         <ReminderEffect />
+        <SyncEffect />
         <div className="flex-1 flex flex-col min-h-0">
           <ErrorBoundary>
             <Suspense fallback={<PageFallback />}>

@@ -22,6 +22,7 @@ import { exportData, parseImportFile, type ImportSummary } from '../../utils/exp
 import { useT } from '../../i18n';
 import { IS_ARTIFACT } from '../../utils/artifact';
 import { useAiReady } from '../../hooks/use-ai';
+import { CloudStatus } from '../settings/cloud-status';
 import type { ImportPayload } from '../../types';
 
 /**
@@ -159,6 +160,7 @@ export function AdultHomePage() {
               <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
             </div>
           </div>
+          <CloudStatus />
         </div>
       )}
 

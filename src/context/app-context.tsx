@@ -3,6 +3,7 @@ import { AppContext } from './use-app-state';
 import type { AppState } from '../types';
 import { DEFAULT_AI_SETTINGS } from '../constants/ai';
 import { DEFAULT_MED_REMINDERS } from '../constants/med-reminders';
+import { DEFAULT_GOALS } from '../constants/goals';
 import { appReducer } from './app-reducer';
 import {
   KEYS, loadFromStorage, loadFromStorageSync, saveToStorage,
@@ -12,7 +13,6 @@ import {
 import { todayKey } from '../utils/date-utils';
 import { langForMode, translate } from '../i18n';
 
-const DEFAULT_GOALS = { calories: 2000, protein: 150, carbs: 200, fat: 65, sodium: 2000, sugar: 24 };
 
 const initialState: AppState = {
   foodEntries: [],

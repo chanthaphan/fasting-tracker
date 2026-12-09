@@ -28,6 +28,7 @@ import { sortBpNewestFirst, classifyBp, BP_STYLE } from '../../utils/blood-press
 import { BpCategoryChip } from '../blood-pressure/bp-category-chip';
 import { useT } from '../../i18n';
 import { IS_ARTIFACT } from '../../utils/artifact';
+import { CloudStatus } from '../settings/cloud-status';
 import { useRef, useMemo, useState, useEffect } from 'react';
 
 export function DashboardPage() {
@@ -224,6 +225,7 @@ export function DashboardPage() {
           </button>
           <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
         </div>
+        {IS_ARTIFACT && <div className="mt-3"><CloudStatus /></div>}
         {notificationsSupported() && (
           <>
             <p className="text-xs font-semibold text-gray-400 mb-2 mt-3">Alerts</p>
